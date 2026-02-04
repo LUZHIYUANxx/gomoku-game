@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>五子棋 - Gomoku Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 五子棋 · Gomoku</h1>
+            <p class="subtitle">Five-in-a-Row Strategy Game</p>
+        </header>
+
+        <div class="game-wrapper">
+            <!-- Status Panel -->
+            <div class="status-panel">
+                <div class="status-item">
+                    <span class="label">当前回合:</span>
+                    <span id="current-player" class="value">黑棋</span>
+                </div>
+                <div class="status-item">
+                    <span class="label">游戏模式:</span>
+                    <span id="game-mode" class="value">人机对战</span>
+                </div>
+                <div class="status-item">
+                    <span class="label">AI提示:</span>
+                    <span id="hint-status" class="value">关闭</span>
+                </div>
+            </div>
+
+            <!-- Game Canvas -->
+            <div class="canvas-wrapper">
+                <canvas id="gameCanvas" width="600" height="600"></canvas>
+                <div id="game-message" class="game-message hidden"></div>
+                <div id="ai-thinking" class="ai-thinking hidden">🤔 AI思考中...</div>
+            </div>
+
+            <!-- Control Panel -->
+            <div class="control-panel">
+                <button id="btn-restart" class="btn btn-primary">
+                    <span>🔄</span> 重新开始
+                </button>
+                <button id="btn-mode" class="btn btn-secondary">
+                    <span>👥</span> 切换模式
+                </button>
+                <button id="btn-hint" class="btn btn-hint">
+                    <span>💡</span> AI提示
+                </button>
+                <button id="btn-undo" class="btn btn-warn">
+                    <span>⏪</span> 悔棋
+                </button>
+            </div>
+
+            <!-- Instructions -->
+            <div class="instructions">
+                <h3>📖 游戏说明</h3>
+                <ul>
+                    <li><strong>点击</strong> 棋盘交叉点落子</li>
+                    <li><strong>H键</strong> 或点击按钮切换AI提示</li>
+                    <li><strong>R键</strong> 重新开始游戏</li>
+                    <li><strong>M键</strong> 切换人机/双人模式</li>
+                    <li>连成5个相同颜色的棋子即获胜</li>
+                </ul>
+            </div>
+        </div>
+
+        <footer>
+            <p>Made with ❤️ | AI会学习并记住每局对弈</p>
+        </footer>
+    </div>
+
+    <script src="ai.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
